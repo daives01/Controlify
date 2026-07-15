@@ -30,7 +30,7 @@ public final class ControlifyDataFixer {
         ));
 
         var v2 = builder.addSchema(2, ControlifySchemas.SchemaV2::new);
-        builder.addFixer(new AddAutoSwitchControllersFix(v2));
+        builder.addFixer(new AddAutoSwitchControllersFix(v2, GlobalSettings.defaults()));
 
         return builder.build().fixer();
     }

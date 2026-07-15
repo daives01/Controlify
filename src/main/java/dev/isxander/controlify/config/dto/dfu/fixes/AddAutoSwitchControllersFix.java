@@ -6,10 +6,14 @@ import com.mojang.datafixers.TypeRewriteRule;
 import com.mojang.datafixers.schemas.Schema;
 import com.mojang.serialization.Dynamic;
 import dev.isxander.controlify.config.dto.dfu.ControlifyTypeReferences;
+import dev.isxander.controlify.config.settings.GlobalSettings;
 
 public final class AddAutoSwitchControllersFix extends DataFix {
-    public AddAutoSwitchControllersFix(Schema outputSchema) {
+    private final GlobalSettings defaults;
+
+    public AddAutoSwitchControllersFix(Schema outputSchema, GlobalSettings defaults) {
         super(outputSchema, false);
+        this.defaults = defaults;
     }
 
     @Override
@@ -30,10 +34,10 @@ public final class AddAutoSwitchControllersFix extends DataFix {
         Dynamic<T> global = root.get("global").orElseEmptyMap();
 
         if (global.get("auto_switch_controllers").result().isEmpty()) {
-            global = global.set("auto_switch_controllers", root.createBoolean(true));
+            global = global.set("auto_switch_controllers", root.createBoolean(defaults.autoSwitchControllers));
         }
         if (global.get("preferred_controller_uid").result().isEmpty()) {
-            global = global.set("preferred_controller_uid", root.createString(""));
+            global = global.set("preferred_controller_uid", root.createString(defaults.preferredControllerUid));
         }
 
         return root.set("global", global);

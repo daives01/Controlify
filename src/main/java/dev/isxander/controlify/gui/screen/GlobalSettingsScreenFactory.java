@@ -176,13 +176,14 @@ public class GlobalSettingsScreenFactory {
                                             if (selector != null) selector.setAvailable(!opt.pendingValue());
                                         })
                                         .build())
-                                .option(Util.make(() -> {
+                                .option(() -> {
                                     var opt = Option.<String>createBuilder()
                                             .name(Component.translatable("controlify.gui.current_controller"))
                                             .description(OptionDescription.createBuilder()
                                                     .text(Component.translatable("controlify.gui.current_controller.tooltip"))
                                                     .build())
                                             .binding(
+                                                    // An empty UID represents keyboard and mouse input.
                                                     "",
                                                     () -> Controlify.instance().getCurrentController().map(ControllerEntity::uid).orElse(""),
                                                     uid -> {
@@ -214,7 +215,7 @@ public class GlobalSettingsScreenFactory {
                                             .build();
                                     controllerSelector.set(opt);
                                     return opt;
-                                }))
+                                })
                                 .optionIf(SteamDeckUtil.IS_STEAM_DECK, Option.<Boolean>createBuilder()
                                         .name(Component.translatable("controlify.gui.use_enhanced_steam_deck_driver"))
                                         .description(OptionDescription.createBuilder()
